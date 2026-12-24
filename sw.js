@@ -2,7 +2,7 @@
 // يخزّن هيكل التطبيق فقط (HTML/CSS/JS/أيقونات) ليفتح عند ضعف الإنترنت.
 // لا يخزّن أبداً: ردود Supabase (Auth/REST/Realtime/Functions) أو أي طلب
 // خارج النطاق أو غير GET أو يحمل ترويسة Authorization.
-const CACHE = "ajf-shell-v2";
+const CACHE = "ajf-shell-v3";
 const SHELL = [
   "./",
   "./index.html",
