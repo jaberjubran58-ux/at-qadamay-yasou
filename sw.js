@@ -2,7 +2,7 @@
 // يخزّن هيكل التطبيق فقط (HTML/CSS/JS/أيقونات) ليفتح عند ضعف الإنترنت.
 // لا يخزّن أبداً: ردود Supabase (Auth/REST/Realtime/Functions) أو أي طلب
 // خارج النطاق أو غير GET أو يحمل ترويسة Authorization.
-const CACHE = "ajf-shell-v4";
+const CACHE = "ajf-shell-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -69,6 +69,8 @@ self.addEventListener("push", (e) => {
   e.waitUntil(self.registration.showNotification(d.title, {
     body: d.body, icon: "./icons/icon-192.png", badge: "./icons/icon-192.png",
     dir: "rtl", lang: "ar", data: { url: "./" },
+    tag: d.notification_id ? "ajf-" + d.notification_id : "ajf-general",
+    renotify: true,
   }));
 });
 self.addEventListener("notificationclick", (e) => {
