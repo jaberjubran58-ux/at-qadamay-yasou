@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عند قدمي يسوع</title>
+<meta name="description" content="تنظيم خدمات الكنيسة المعمدانية الإنجيلية — باب السباع">
+<meta name="theme-color" content="#0d2240">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="عند قدمي يسوع">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="conn-bar" class="conn-bar hidden"></div>
+<div id="install-bar" class="install-bar hidden">
+  <img src="icons/icon-192.png" alt="">
+  <span>ثبّت «عند قدمي يسوع» على شاشتك الرئيسية ليفتح كتطبيق</span>
+  <button id="install-btn" class="btn gold small" type="button">إضافة إلى الشاشة الرئيسية</button>
+  <button id="install-dismiss" class="install-x" type="button" aria-label="إغلاق">✕</button>
+</div>
+<main id="app"></main>
+<footer class="app-credit"><span aria-hidden="true">✦</span> فكرة صموئيل <span aria-hidden="true">✦</span></footer>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+<script>
+// PWA: تسجيل service worker (هيكل التطبيق فقط) + زر التثبيت
+(function () {
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+  var deferred = null;
+  var bar = document.getElementById("install-bar");
+  var btn = document.getElementById("install-btn");
+  var dismiss = document.getElementById("install-dismiss");
+  function standalone() {
+    return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  }
+  addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferred = e;
+    if (!standalone() && !sessionStorage.getItem("ajf-install-dismissed")) {
+      bar.classList.remove("hidden");
+    }
+  });
+  btn.addEventListener("click", function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () {
+      deferred = null;
+      bar.classList.add("hidden");
+    });
+  });
+  dismiss.addEventListener("click", function () {
+    bar.classList.add("hidden");
+    try { sessionStorage.setItem("ajf-install-dismissed", "1"); } catch (e) {}
+  });
+  addEventListener("appinstalled", function () { bar.classList.add("hidden"); });
+})();
+</script>
+</body>
+</html>
